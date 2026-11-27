@@ -172,3 +172,63 @@ tor/VECTOR-Code/output/
 # VECTOR-Network outputs
 tor/VECTOR-Network/*_scan.json
 tor/VECTOR-Network/*_cbom.json
+
+# Current VECTOR output directories (keep legacy rules above).
+# Custom --output / --report paths should use these local artifact directories.
+/output/
+/results/
+/reports/
+/tor/vector_code/output/
+
+# TLS/SSH raw results and CBOMs written in the working directory.
+# The GUI normally uses the repository root; its standalone default is tor/.
+/*_tls_scan.json
+/*_ssh_scan.json
+/*_tls_cbom.json
+/*_ssh_cbom.json
+/tor/*_tls_scan.json
+/tor/*_ssh_scan.json
+/tor/*_tls_cbom.json
+/tor/*_ssh_cbom.json
+/tor/vector_network/*_tls_scan.json
+/tor/vector_network/*_ssh_scan.json
+/tor/vector_network/*_tls_cbom.json
+/tor/vector_network/*_ssh_cbom.json
+
+# Scored CBOMs and local risk reports at the root or module working directories.
+# Keep intentional JSON/SARIF/Markdown fixtures under tests/data/ trackable.
+/*_scored.json
+/*_risk_report.md
+/risk_report.md
+/risk_report_*.md
+/tor/*_scored.json
+/tor/*_risk_report.md
+/tor/vector_code/*_scored.json
+/tor/vector_code/*_risk_report.md
+/tor/vector_network/*_scored.json
+/tor/vector_network/*_risk_report.md
+/tor/vector_score/*_scored.json
+/tor/vector_score/*_risk_report.md
+
+# Local scratch directories and VECTOR temp copies if TMPDIR is the repo root.
+# Normal system temporary directories are outside this repository.
+/tmp/
+/temp/
+/vector_code_*/
+/vector-code-*/
+/*.tmp
+/.*.swp
+/.*.swo
+/*~
+
+# Local environment variants; examples must contain sanitized values only.
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Root-local credential stores and per-user Claude settings, not shared rules.
+/.secrets/
+/.aws/
+/.ssh/
+/.claude/settings.local.json
