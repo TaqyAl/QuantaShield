@@ -1,0 +1,22 @@
+{% extends "quantashield/base.html" %}
+{% block title %}Migration roadmap · QuantaShield{% endblock %}
+{% block content %}
+<h1>Migration roadmap</h1>
+<p class="lead">Suggested steps from the risk engine, most urgent first. These are advisory: a technical reviewer decides what to change.</p>
+{% for label, items in groups %}
+<h2>{{ label }} <small>({{ items|length }})</small></h2>
+<div class="scroll"><table>
+  <thead><tr><th>Asset</th><th>Risk</th><th>Suggested step</th><th>Why</th></tr></thead>
+  <tbody>
+  {% for r in items %}
+  <tr><td><a href="{{ url_for('quantashield.asset', asset_id=r.asset_id, scan_id=scan_id) }}">{{ r.asset_name or r.asset_id }}</a><br><span class="mono">{{ r.algorithm or '' }}</span></td>
+      <td><span class="tag tag-{{ r.risk_level }}">{{ 'not assessed' if r.risk_level == 'unknown' else r.risk_level }}</span></td>
+      <td>{{ r.recommended_action }}</td><td>{{ r.reason or 'No reason reported' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p>No suggested steps yet. They appear here once the risk engine provides <code>recommended_action</code>.</p>
+{% endfor %}
+<div class="actions"><a href="{{ url_for('quantashield.export_csv', scan_id=scan_id) }}">Download report (CSV)</a></div>
+{% endblock %}

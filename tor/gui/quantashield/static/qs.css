@@ -1,0 +1,60 @@
+/* QuantaShield dashboard styles. Self-contained: no external fonts or scripts. */
+:root {
+  --ink: #16202b; --muted: #5a6677; --paper: #f5f6f8; --panel: #ffffff;
+  --line: #d5dae1; --accent: #1f4e79;
+  --critical: #a61b1b; --high: #c4620a; --medium: #a88400; --low: #2c7a55; --unknown: #6b7685;
+  --font: system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8edf3; --muted: #9aa7b8; --paper: #10161d; --panel: #18212b;
+          --line: #2c3745; --accent: #7fb2e5;
+          --critical: #f07a7a; --high: #f0a15a; --medium: #e3c35a; --low: #6fcf9f; --unknown: #8b97a8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline;
+       padding: .9rem 1.5rem; border-bottom: 2px solid var(--ink); background: var(--panel); }
+.brand { font-weight: 700; font-size: 1.15rem; letter-spacing: .01em; }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--ink); padding-bottom: 2px; }
+.top nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); font-weight: 600; }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .6rem; }
+.lead { color: var(--muted); margin: 0 0 1.5rem; max-width: 60ch; }
+.notice { border: 1px solid var(--line); border-inline-start: 4px solid var(--unknown);
+          background: var(--panel); padding: .6rem .9rem; margin-bottom: 1.25rem; }
+.notice.sample { border-inline-start-color: var(--high); }
+.notice.error { border-inline-start-color: var(--critical); }
+/* Readiness bar: the main visual. Hatched segment = not assessed (not a confirmed risk). */
+.bar { display: flex; height: 2.2rem; border: 1px solid var(--ink); background: var(--panel); }
+.bar a { display: block; min-width: 2px; }
+.seg-critical { background: var(--critical); } .seg-high { background: var(--high); }
+.seg-medium { background: var(--medium); }     .seg-low { background: var(--low); }
+.seg-unknown { background: repeating-linear-gradient(45deg, var(--unknown) 0 4px, transparent 4px 8px); }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.legend a { color: var(--ink); text-decoration: none; }
+.legend b { font-size: 1.25rem; margin-inline-end: .3rem; }
+.swatch { display: inline-block; width: .8rem; height: .8rem; margin-inline-end: .4rem; border: 1px solid var(--ink); }
+.stats { display: flex; flex-wrap: wrap; gap: 2rem; margin: 0 0 1.5rem; }
+.stats div { min-width: 8rem; }
+.stats dt { color: var(--muted); font-size: .9rem; } .stats dd { margin: 0; font-size: 1.9rem; font-weight: 700; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { text-align: start; padding: .5rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .9rem; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--ink); }
+.scroll { overflow-x: auto; }
+.mono { font-family: var(--mono); font-size: .92em; }
+.tag { display: inline-block; padding: 0 .5rem; border: 1px solid currentColor; font-weight: 600; font-size: .85rem; }
+.tag-critical { color: var(--critical); } .tag-high { color: var(--high); } .tag-medium { color: var(--medium); }
+.tag-low { color: var(--low); } .tag-unknown { color: var(--unknown); border-style: dashed; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; background: var(--panel);
+           padding: 1rem; border: 1px solid var(--line); }
+dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+pre.evidence { background: var(--panel); border: 1px solid var(--line); padding: .8rem; overflow-x: auto; white-space: pre-wrap; }
+footer { max-width: 68rem; margin: 2rem auto; padding: 0 1.5rem; color: var(--muted); font-size: .9rem; }
+@media print { .top nav, .actions { display: none; } body { background: #fff; } }

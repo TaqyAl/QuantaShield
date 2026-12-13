@@ -1,0 +1,23 @@
+{% extends "quantashield/base.html" %}
+{% block title %}Assets · QuantaShield{% endblock %}
+{% block content %}
+<h1>Assets</h1>
+<p class="lead">
+  {% set active = filters.values()|select|list %}
+  {% if active %}Filtered by: {% for k, v in filters.items() if v %}<span class="tag">{{ k }}: {{ v }}</span> {% endfor %}
+    <a href="{{ url_for('quantashield.assets', scan_id=scan_id) }}">Clear filters</a>
+  {% else %}All cryptographic assets found.{% endif %}
+</p>
+{% if rows %}
+<div class="scroll"><table>
+  <thead><tr><th>Asset</th><th>Algorithm</th><th>Protocol</th><th>Source</th><th>Risk</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td><a href="{{ url_for('quantashield.asset', asset_id=r.asset_id, scan_id=scan_id) }}">{{ r.asset_name or r.asset_id }}</a></td>
+      <td class="mono">{{ r.algorithm or '–' }}</td><td>{{ r.protocol or '–' }}</td><td>{{ r.source_type or '–' }}</td>
+      <td><span class="tag tag-{{ r.risk_level }}">{{ 'not assessed' if r.risk_level == 'unknown' else r.risk_level }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p>No assets match these filters.</p>{% endif %}
+{% endblock %}

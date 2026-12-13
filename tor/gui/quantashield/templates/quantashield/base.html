@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}QuantaShield{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('quantashield.static', filename='qs.css') }}">
+</head>
+<body>
+<header class="top">
+  <span class="brand">QuantaShield</span>
+  <nav aria-label="Main">
+    {% set ep = request.endpoint %}
+    <a href="{{ url_for('quantashield.dashboard', scan_id=scan_id) }}" {% if ep == 'quantashield.dashboard' %}aria-current="page"{% endif %}>Readiness</a>
+    <a href="{{ url_for('quantashield.assets', scan_id=scan_id) }}" {% if ep in ('quantashield.assets', 'quantashield.asset') %}aria-current="page"{% endif %}>Assets</a>
+    <a href="{{ url_for('quantashield.roadmap', scan_id=scan_id) }}" {% if ep == 'quantashield.roadmap' %}aria-current="page"{% endif %}>Migration roadmap</a>
+  </nav>
+</header>
+<main>
+  {% if is_sample %}<p class="notice sample">Showing sample data. Set <code>QS_CBOM_PATH</code> to show a real scan.</p>{% endif %}
+  {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+  {% if scan_id %}<p class="notice">Showing scan session <span class="mono">{{ scan_id }}</span> only. <a href="{{ url_for(request.endpoint, **(request.view_args or {})) }}">Show all sessions</a></p>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Recommendations are advisory and need review by a technical person. “Not assessed” means no risk level was produced; it is not a confirmed risk.</footer>
+</body>
+</html>

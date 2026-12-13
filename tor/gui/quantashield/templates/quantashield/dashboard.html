@@ -1,0 +1,67 @@
+{% extends "quantashield/base.html" %}
+{% block title %}Readiness · QuantaShield{% endblock %}
+{% block content %}
+<h1>Post-quantum readiness</h1>
+<p class="lead">What cryptography was found, how much of it has a risk assessment, and where to look first. Every number opens the assets behind it.</p>
+
+<dl class="stats">
+  <div><dt>Assets found</dt><dd><a href="{{ url_for('quantashield.assets', scan_id=scan_id) }}">{{ summary.total }}</a></dd></div>
+  <div><dt>With a risk assessment</dt><dd>{{ summary.assessed }} <small>({{ summary.assessed_pct }}%)</small></dd></div>
+  <div><dt>Not assessed</dt><dd><a href="{{ url_for('quantashield.assets', risk='unknown', scan_id=scan_id) }}">{{ summary.by_risk['unknown'] }}</a></dd></div>
+</dl>
+
+{% if summary.total %}
+<h2>Assets by risk level</h2>
+<div class="bar" role="img" aria-label="Assets by risk level">
+  {% for level in risk_levels %}{% if summary.by_risk[level] %}
+  <a class="seg-{{ level }}" style="flex: {{ summary.by_risk[level] }}" title="{{ level }}: {{ summary.by_risk[level] }}"
+     href="{{ url_for('quantashield.assets', risk=level, scan_id=scan_id) }}"></a>
+  {% endif %}{% endfor %}
+</div>
+<ul class="legend">
+  {% for level in risk_levels %}
+  <li><a href="{{ url_for('quantashield.assets', risk=level, scan_id=scan_id) }}"><span class="swatch seg-{{ level }}"></span><b>{{ summary.by_risk[level] }}</b>{{ 'not assessed' if level == 'unknown' else level }}</a></li>
+  {% endfor %}
+</ul>
+
+<h2>Start here</h2>
+{% if summary.top_priorities %}
+<div class="scroll"><table>
+  <thead><tr><th>Priority</th><th>Asset</th><th>Risk</th><th>Suggested next step</th></tr></thead>
+  <tbody>
+  {% for r in summary.top_priorities %}
+  <tr><td>{{ r.priority if r.priority is not none else '–' }}</td>
+      <td><a href="{{ url_for('quantashield.asset', asset_id=r.asset_id, scan_id=scan_id) }}">{{ r.asset_name or r.asset_id }}</a></td>
+      <td><span class="tag tag-{{ r.risk_level }}">{{ 'not assessed' if r.risk_level == 'unknown' else r.risk_level }}</span></td>
+      <td>{{ r.recommended_action }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p><a href="{{ url_for('quantashield.roadmap', scan_id=scan_id) }}">See the full migration roadmap</a></p>
+{% else %}<p>No suggested actions yet. They appear here once the risk engine provides them.</p>{% endif %}
+
+<div class="cols">
+  <section><h2>Algorithms</h2><table><tbody>
+    {% for name, n in summary.by_algorithm %}<tr><td class="mono">{{ name }}</td><td><a href="{{ url_for('quantashield.assets', algorithm=name, scan_id=scan_id) }}">{{ n }}</a></td></tr>{% endfor %}
+  </tbody></table></section>
+  <section><h2>Protocols</h2><table><tbody>
+    {% for name, n in summary.by_protocol %}<tr><td>{{ name }}</td><td><a href="{{ url_for('quantashield.assets', protocol=name, scan_id=scan_id) }}">{{ n }}</a></td></tr>{% endfor %}
+  </tbody></table></section>
+  <section><h2>Scan coverage</h2><table><tbody>
+    {% for name, n in summary.by_source_type %}<tr><td>{{ name }}</td><td><a href="{{ url_for('quantashield.assets', source_type=name, scan_id=scan_id) }}">{{ n }}</a></td></tr>{% endfor %}
+  </tbody></table></section>
+</div>
+
+{% if summary.scan_ids|length > 1 and not scan_id %}
+<h2>Scan sessions</h2>
+<ul>{% for s in summary.scan_ids %}<li><a class="mono" href="{{ url_for('quantashield.dashboard', scan_id=s) }}">{{ s }}</a></li>{% endfor %}</ul>
+{% endif %}
+
+<div class="actions">
+  <a href="{{ url_for('quantashield.export_csv', scan_id=scan_id) }}">Download report (CSV)</a>
+  <a href="{{ url_for('quantashield.export_json', scan_id=scan_id) }}">Download report (JSON)</a>
+</div>
+{% else %}
+<p>No assets yet. Run a scan, then reload this page.</p>
+{% endif %}
+{% endblock %}

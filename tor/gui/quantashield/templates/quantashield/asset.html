@@ -1,0 +1,22 @@
+{% extends "quantashield/base.html" %}
+{% block title %}{{ a.asset_name or a.asset_id }} · QuantaShield{% endblock %}
+{% block content %}
+<h1>{{ a.asset_name or a.asset_id }}</h1>
+<p class="lead"><span class="tag tag-{{ a.risk_level }}">{{ 'not assessed' if a.risk_level == 'unknown' else a.risk_level }}</span>
+  {% if a.risk_level == 'unknown' %} No risk level was produced for this asset. This is not a confirmed risk.{% endif %}</p>
+<dl class="facts">
+  <dt>Asset id</dt><dd class="mono">{{ a.asset_id }}</dd>
+  <dt>Algorithm</dt><dd class="mono">{{ a.algorithm or 'not reported' }}</dd>
+  <dt>Protocol</dt><dd>{{ a.protocol or 'not reported' }}</dd>
+  <dt>Found by</dt><dd>{{ a.source or 'not reported' }} ({{ a.source_type or 'type not reported' }})</dd>
+  <dt>Location</dt><dd class="mono">{{ a.location or 'not reported' }}</dd>
+  <dt>Scan session</dt><dd class="mono">{{ a.scan_id or 'not reported' }}</dd>
+  <dt>Risk score</dt><dd>{{ a.risk_score if a.risk_score is not none else 'not reported' }}</dd>
+  <dt>Priority</dt><dd>{{ a.priority if a.priority is not none else 'not prioritised' }}</dd>
+  <dt>Why this level</dt><dd>{{ a.reason or 'not reported' }}</dd>
+  <dt>Suggested next step</dt><dd>{{ a.recommended_action or 'none yet' }}</dd>
+</dl>
+<h2>Evidence from the scanner</h2>
+{% if a.evidence %}<pre class="evidence">{{ a.evidence }}</pre>{% else %}<p>The scanner did not attach evidence text.</p>{% endif %}
+<p><a href="{{ url_for('quantashield.assets', scan_id=scan_id) }}">Back to assets</a></p>
+{% endblock %}
