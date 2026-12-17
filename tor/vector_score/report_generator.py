@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from .migration_planner import generate_migration_plan
+
 
 _SCORER_VERSION = "0.1"
 
@@ -262,5 +264,35 @@ def generate_report(scored_cbom: dict) -> str:
         for ref in all_refs:
             lines.append(f"- {ref}")
         lines.append("")
+
+    # ── Migration plan ────────────────────────────────────────────────
+    migration_plan = generate_migration_plan(scored_cbom)
+    summary = migration_plan["summary"]
+
+    lines.append("## Migration Plan")
+    lines.append("")
+    lines.append(f"**Total algorithms:** {summary['total_algorithms']}  ")
+    lines.append(f"**High priority:** {summary['high_priority']}  ")
+    lines.append(f"**Medium priority:** {summary['medium_priority']}  ")
+    lines.append(f"**Low priority:** {summary['low_priority']}  ")
+    lines.append(f"**No action required:** {summary['no_action_required']}  ")
+    lines.append("")
+
+    lines.append(_md_table_header([
+        "Algorithm", "Classification", "Risk score",
+        "Priority", "Recommended migration", "Status",
+    ]))
+
+    for item in migration_plan["migrations"]:
+        lines.append(_md_table_row([
+            item["component"],
+            item["classification"],
+            item["risk_score"],
+            item["priority"],
+            item["recommended_migration"],
+            item["status"],
+        ]))
+
+    lines.append("")
 
     return "\n".join(lines)
